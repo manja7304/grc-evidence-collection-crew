@@ -1,0 +1,5 @@
+{
+  "users_without_mfa": [
+    "user.demo@contoso.com"
+  ]
+}
