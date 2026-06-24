@@ -162,9 +162,26 @@ curl -X POST http://localhost:8080/api/v1/agent/run \
 
 ## Video Demo
 
-[![Demo Video](https://img.shields.io/badge/Demo-YouTube-red?style=for-the-badge&logo=youtube)](https://www.youtube.com/watch?v=PLACEHOLDER)
+- **Walkthrough:** [`demos/WALKTHROUGH.md`](demos/WALKTHROUGH.md) — step-by-step demo with captured live output
+- **Captured JSON:** [`demos/captured/response.json`](demos/captured/response.json)
+- Record your 2-min Loom using `python scripts/run_demo.py` (works offline with `USE_MOCK_LLM=true`)
 
-> Record using [`demos/RECORDING_SCRIPT.md`](demos/RECORDING_SCRIPT.md).
+### Live Demo Output
+
+```json
+{
+  "answer": "GRC evidence package compiled",
+  "trace_count": 3,
+  "trace_first": {
+    "agent": "Cloud Auditor",
+    "findings": [
+      "demo-logs-bucket"
+    ]
+  }
+}
+```
+
+> Full trace and request payloads in [`demos/captured/`](demos/captured/). See [`demos/RECORDING_SCRIPT.md`](demos/RECORDING_SCRIPT.md) for narration cues.
 
 ---
 

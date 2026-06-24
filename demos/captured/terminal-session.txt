@@ -1,0 +1,75 @@
+# Terminal replay — GRC Evidence Collection Crew
+# Captured: 2026-06-24 17:41:53 UTC · USE_MOCK_LLM=true
+
+$ cd grc-evidence-collection-crew
+$ export USE_MOCK_LLM=true LLM_PROVIDER=mock
+$ python scripts/run_demo.py
+
+▸ Agent API demo
+  POST /api/v1/agent/run
+Request:
+{
+  "query": "collect evidence for SOC2 CC6.1"
+}
+
+HTTP 200
+{
+  "answer": "GRC evidence package compiled",
+  "trace": [
+    {
+      "agent": "Cloud Auditor",
+      "findings": [
+        "demo-logs-bucket"
+      ]
+    },
+    {
+      "agent": "IAM Reviewer",
+      "mfa_gaps": [
+        "user.demo@contoso.com"
+      ]
+    },
+    {
+      "agent": "Evidence Compiler",
+      "evidence_package": {
+        "cloud": {
+          "agent": "Cloud Auditor",
+          "findings": [
+            "demo-logs-bucket"
+          ]
+        },
+        "iam": {
+          "agent": "IAM Reviewer",
+          "mfa_gaps": [
+            "user.demo@contoso.com"
+          ]
+        },
+        "repo_branch_protection": {
+          "main": {
+            "required_reviews": 1
+          }
+        },
+        "schema_version": "1.0"
+      }
+    }
+  ],
+  "metadata": {
+    "cloud": {
+      "agent": "Cloud Auditor",
+      "findings": [
+        "demo-logs-bucket"
+      ]
+    },
+    "iam": {
+      "agent": "IAM Reviewer",
+      "mfa_gaps": [
+        "user.demo@contoso.com"
+      ]
+    },
+    "repo_branch_protection": {
+      "main": {
+        "required_reviews": 1
+      }
+    },
+    "schema_version": "1.0"
+  }
+}
